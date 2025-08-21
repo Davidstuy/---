@@ -33,4 +33,9 @@ public interface EmployeeMapper {
      */
     Page<Employee> pageQuery(EmployeePageQueryDTO employeePageQueryDTO);
 
+    /**
+     * 根据主键修改员工信息
+     * @param employee
+     */
+    void update(Employee employee);
 }

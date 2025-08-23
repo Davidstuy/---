@@ -6,3 +6,8 @@ sky:
     database: sky_take_out
     username: root
     password: 123456
+  alioss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    access-key-id: LTAI5t7nFmf4Z7betHijE4xH
+    access-key-secret: b7jxikYiMbCYemT5ky1LjVHku06Fth
+    bucket-name: java-ai-itdavid

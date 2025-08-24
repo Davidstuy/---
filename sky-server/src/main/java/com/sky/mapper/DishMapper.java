@@ -42,8 +42,8 @@ public interface DishMapper {
      * 批量删除
      * @param
      */
-    @Delete("delete from dish where id = #{id}")
-    void delete(Long id);
+    //@Delete("delete from dish where id = #{id}")
+    void delete(List<Long> ids);
 
     /**
      * 根据id查询菜品
@@ -53,4 +53,10 @@ public interface DishMapper {
     //select * from dish where id = ${id}
     @Select("select * from dish where id = #{id}")
     Dish getById(Long id);
+
+    /**
+     * 修改菜品
+     * @param dish
+     */
+    void update(Dish dish);
 }

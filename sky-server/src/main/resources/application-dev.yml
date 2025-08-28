@@ -11,3 +11,7 @@ sky:
     access-key-id: LTAI5t7nFmf4Z7betHijE4xH
     access-key-secret: b7jxikYiMbCYemT5ky1LjVHku06Fth
     bucket-name: java-ai-itdavid
+  redis:
+    host: localhost
+    port: 6379
+    database: 0

@@ -11,7 +11,7 @@ public interface UserMapper {
      * @param openid
      * @return
      */
-    @Select("select * from user where openid = #{openid} limit 1")
+    @Select("select * from user where openid = #{openid}")
     User getByOpenid(String openid);
 
     /**

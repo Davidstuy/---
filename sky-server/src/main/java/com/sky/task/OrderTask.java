@@ -21,7 +21,7 @@ public class OrderTask {
     /**
      * 定时任务，检测订单状态，如果订单支付超时，则取消该订单，每分钟执行一次    @Scheduled(cron = "0/5 * * * * ?")
      */
-    @Scheduled(cron = "0 * * * * ?")
+    //@Scheduled(cron = "0 * * * * ?")
     //@Scheduled(cron = "0/5 * * * * ?")
     public void processTimeOutOrder(){
         log.info("处理超时订单{}", LocalDateTime.now());

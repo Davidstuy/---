@@ -42,6 +42,7 @@ public interface OrderMapper {
      * @param ordersPageQueryDTO
      * @return
      */
+    @Select("select * from orders where user_id = #{userId}")
     Page<Orders> pageQueryUser(OrdersPageQueryDTO ordersPageQueryDTO);
 
     /**

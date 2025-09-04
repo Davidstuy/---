@@ -39,7 +39,7 @@ public class AddressBookServiceImpl implements AddressBookService {
         // 查询当前用户下的所有地址
         AddressBook addressBook = new AddressBook();
         addressBook.setUserId(BaseContext.getCurrentId());
-        addressBook.setIsDefault(1); // 查询默认地址
+        //addressBook.setIsDefault(1); // 查询默认地址
         return addressBookMapper.list(addressBook);
     }
 

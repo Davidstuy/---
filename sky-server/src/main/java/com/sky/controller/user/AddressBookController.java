@@ -83,7 +83,12 @@ public class AddressBookController {
     @ApiOperation("查询默认地址")
     public Result<AddressBook> getDefault(){
         log.info("查询默认地址");
-        List<AddressBook> lists = addressBookService.list();
+        // 创建查询条件，只查询默认地址
+        AddressBook addressBook = new AddressBook();
+        addressBook.setUserId(BaseContext.getCurrentId());
+        addressBook.setIsDefault(1);
+
+        List<AddressBook> lists = addressBookService.getDefault();
         if (lists != null && lists.size() > 0){
             return Result.success(lists.get(0));
         }

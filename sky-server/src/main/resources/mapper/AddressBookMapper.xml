@@ -12,7 +12,7 @@
                 and phone = #{phone}
             </if>
             <if test="isDefault != null">
-                and isDefault = #{isDefault}
+                and is_Default = #{isDefault}
             </if>
         </where>
     </select>

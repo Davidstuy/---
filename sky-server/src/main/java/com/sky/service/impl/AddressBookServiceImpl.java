@@ -39,6 +39,7 @@ public class AddressBookServiceImpl implements AddressBookService {
         // 查询当前用户下的所有地址
         AddressBook addressBook = new AddressBook();
         addressBook.setUserId(BaseContext.getCurrentId());
+        addressBook.setIsDefault(1); // 查询默认地址
         return addressBookMapper.list(addressBook);
     }
 
@@ -90,12 +91,10 @@ public class AddressBookServiceImpl implements AddressBookService {
     @Override
     @Transactional
     public void setDefault(AddressBook addressBook) {
-        //1、将当前用户的所有地址修改为非默认地址 update address_book set is_default = ? where user_id = ?
         addressBook.setIsDefault(0);
         addressBook.setUserId(BaseContext.getCurrentId());
         addressBookMapper.updateIsDefaultByUserId(addressBook);
 
-        //2、将当前地址改为默认地址 update address_book set is_default = ? where id = ?
         addressBook.setIsDefault(1);
         addressBookMapper.update(addressBook);
     }

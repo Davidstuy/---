@@ -26,6 +26,9 @@
             <if test="dishFlavor != null">
                 and dish_flavor = #{dishFlavor}
             </if>
+            <if test="name != null">
+                and name = #{name}
+            </if>
         </where>
     </select>
 </mapper>

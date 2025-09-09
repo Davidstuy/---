@@ -15,7 +15,7 @@ public interface AddressBookService {
      * 查询
      * @return
      */
-    List<AddressBook> list();
+    List<AddressBook> list(AddressBook addressBook);
 
     /**
      * 根据id删除地址
@@ -36,11 +36,6 @@ public interface AddressBookService {
      */
     void update(AddressBook addressBook);
 
-    /**
-     * 查询默认地址
-     * @return
-     */
-    List<AddressBook> getDefault();
 
     /**
      * 设置默认

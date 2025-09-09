@@ -35,11 +35,7 @@ public class AddressBookServiceImpl implements AddressBookService {
      * @return
      */
     @Override
-    public List<AddressBook> list() {
-        // 查询当前用户下的所有地址
-        AddressBook addressBook = new AddressBook();
-        addressBook.setUserId(BaseContext.getCurrentId());
-        //addressBook.setIsDefault(1); // 查询默认地址
+    public List<AddressBook> list(AddressBook addressBook) {
         return addressBookMapper.list(addressBook);
     }
 
@@ -72,17 +68,6 @@ public class AddressBookServiceImpl implements AddressBookService {
          addressBookMapper.update(addressBook);
     }
 
-    /**
-     * 查询默认地址
-     * @return
-     */
-    @Override
-    public List<AddressBook> getDefault() {
-        AddressBook addressBook = new AddressBook();
-        addressBook.setIsDefault(StatusConstant.ENABLE);
-        addressBook.setUserId(BaseContext.getCurrentId());
-        return addressBookMapper.list(addressBook);
-    }
 
     /**
      * 设置默认地址

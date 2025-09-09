@@ -39,8 +39,10 @@ public class AddressBookController {
     @ApiOperation("查询当前用户所有地址")
     public Result<List<AddressBook>> list(){
         log.info("查询当前用户所有地址");
-        List<AddressBook> lists = addressBookService.list();
-        return Result.success(lists);
+        AddressBook addressBook = new AddressBook();
+        addressBook.setUserId(BaseContext.getCurrentId());
+        List<AddressBook> list = addressBookService.list(addressBook);
+        return Result.success(list);
     }
 
     /**
@@ -88,7 +90,7 @@ public class AddressBookController {
         addressBook.setUserId(BaseContext.getCurrentId());
         addressBook.setIsDefault(1);
 
-        List<AddressBook> lists = addressBookService.getDefault();
+        List<AddressBook> lists = addressBookService.list(addressBook);
         if (lists != null && lists.size() > 0){
             return Result.success(lists.get(0));
         }

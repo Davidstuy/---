@@ -113,6 +113,7 @@ public class OrderServiceImpl implements OrderService {
             OrderDetail orderDetail = new OrderDetail();
             BeanUtils.copyProperties(cart, orderDetail);
             orderDetail.setOrderId(orders.getId());
+
             orderDetailList.add(orderDetail);
         }
         orderDetailMapper.insertBatch(orderDetailList);
@@ -185,6 +186,7 @@ public class OrderServiceImpl implements OrderService {
 
         orderMapper.update(orders);
 
+
         //通过WebSocket推送消息给客户端
         Map map = new HashMap();
         map.put("type", 1);
@@ -192,7 +194,7 @@ public class OrderServiceImpl implements OrderService {
         map.put("content", "订单号：" + outTradeNo);
 
         String json = JSON.toJSONString(map);
-        webSocketServer.sendToAllClient(json);
+        webSocketServer.sendToAllClient(JSON.toJSONString(map));
     }
 
     /**
@@ -327,6 +329,8 @@ public class OrderServiceImpl implements OrderService {
                 .build();
 
         orderMapper.update(orders);
+        // 添加语音提示：通过WebSocket推送消息给客户端
+
     }
 
     /**

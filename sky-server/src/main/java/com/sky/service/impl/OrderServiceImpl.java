@@ -157,12 +157,16 @@ public class OrderServiceImpl implements OrderService {
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("code","ORDERPAID");
+        jsonObject.put("out_trade_no", ordersPaymentDTO.getOrderNumber());
+
         OrderPaymentVO vo = jsonObject.toJavaObject(OrderPaymentVO.class);
         vo.setPackageStr(jsonObject.getString("package"));
         Integer OrderPaidStatus = Orders.PAID;//支付状态，已支付
         Integer OrderStatus = Orders.TO_BE_CONFIRMED;  //订单状态，待接单
         LocalDateTime check_out_time = LocalDateTime.now();//更新支付时间
         orderMapper.updateStatus(OrderStatus, OrderPaidStatus, check_out_time, this.orders.getId());
+        // 调用支付成功方法触发语音提醒
+        paySuccess(ordersPaymentDTO.getOrderNumber());
         return vo;
     }
 
@@ -330,7 +334,12 @@ public class OrderServiceImpl implements OrderService {
 
         orderMapper.update(orders);
         // 添加语音提示：通过WebSocket推送消息给客户端
-
+        Orders ordersDB = orderMapper.getById(ordersConfirmDTO.getId());
+        Map map = new HashMap();
+        map.put("type", 2); // 2表示来单提醒
+        map.put("orderId", ordersConfirmDTO.getId());
+        map.put("content", "订单号：" + ordersDB.getNumber() + " 已被接单");
+        webSocketServer.sendToAllClient(JSON.toJSONString(map));
     }
 
     /**
